@@ -1,1 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE ILLUSION // WHY NOTHING YOU SEE IS TRULY THERE — FUTRO v0.8</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      /* SOLID HIGH-CONTRAST CANVAS & INK */
+      --bg: #0c0c0b;
+      --ink: #f7f4ed;
+      --futro-orange: #ff5e1a;
+      --num-scaled-gray: #3b3935;
+
+      /* ALTERNATING RHYTHM SURFACE (08, 06, 04, 02) */
+      --alt-bg: #171513;
+
+      /* BULLET TEXT COLORS REVEALED ONLY ON CLICK */
+      --t1: #95f56e; /* 01: Acid Lime */
+      --t2: #ffd04d; /* 02: Solar Amber */
+      --t3: #ff59b4; /* 03: Electric Rose Pink */
+      --t4: #42ecff; /* 04: Electric Cyan */
+      --t5: #5cf7c0; /* 05: Mint Jade */
+      --t6: #70c2ff; /* 06: Sky Azure */
+      --t7: #dc99ff; /* 07: Orchid Lavender */
+      --t8: #ff5e1a; /* 08: Futro Orange */
+
+      /* BIGGER MASTER NUMERAL SIZE */
+      --num-size: clamp(11.5rem, 17.5vw, 17rem);
+
+      /* GOLDEN RATIO VERTICAL AXIS (1 / Φ⁴) */
+      --phi-axis: 14.58%;
+
+      /* FUTRO-SWISS FONT STACKS WITH OFFLINE SYSTEM FALLBACKS */
+      --display: 'Syne', 'Arial Black', 'Helvetica Neue', 'Impact', sans-serif;
+      --serif: 'Instrument Serif', 'Times New Roman', Georgia, serif;
+      --body: 'Space Grotesk', 'Helvetica Neue', Arial, system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      padding: 2rem 2rem 3.5rem;
+      overflow-x: hidden;
+    }
+
+    .poster {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* SOLID FUTRO-SWISS MASTHEAD */
+    .masthead {
+      border-top: 4px solid var(--ink);
+      padding: 1.6rem 0 0;
+    }
+
+    .kicker-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--futro-orange);
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+    }
+
+    .masthead h1 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(3.4rem, 9vw, 8.4rem);
+      line-height: 0.85;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .masthead h1 span {
+      color: var(--futro-orange);
+    }
+
+    .sub-headline {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.65rem, 3.2vw, 2.7rem);
+      color: var(--ink);
+      margin-top: 0.55rem;
+      letter-spacing: 0.01em;
+    }
+
+    .sub-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .sub-strip b { color: var(--futro-orange); font-weight: 700; }
+
+    /* SINGLE SOLID WHITE DIVIDER BAR */
+    .white-bar {
+      height: 6px;
+      width: 100%;
+      background: var(--ink);
+      margin-top: 1.35rem;
+    }
+
+    /* PHI-PROPORTIONED ASCENDING AXIS (01 AT BOTTOM -> 08 AT TOP) */
+    .axis-container {
+      display: flex;
+      flex-direction: column-reverse;
+      position: relative;
+    }
+
+    .axis-container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--phi-axis);
+      width: 2px;
+      background: var(--ink);
+      z-index: 3;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: var(--phi-axis) 1fr;
+      align-items: center;
+      border-bottom: 2px solid var(--ink);
+      padding: 1.9rem 0;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ALTERNATING RHYTHM EVERY SECOND SLOT: 08, 06, 04, 02 */
+    .r8, .r6, .r4, .r2 {
+      background-color: var(--alt-bg);
+    }
+
+    /* BIGGER ORANGE NUMERALS BY DEFAULT */
+    .num {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: var(--num-size);
+      color: var(--futro-orange);
+      line-height: 0.66;
+      letter-spacing: -0.065em;
+      position: relative;
+      z-index: 1;
+      white-space: nowrap;
+      margin-left: -44px;
+      margin-bottom: -28px;
+      opacity: 0.58;
+      transform-origin: left center;
+      transition: transform 0.35s cubic-bezier(0.16, 1.35, 0.3, 1), opacity 0.25s ease, color 0.2s ease;
+    }
+
+    .row:hover .num {
+      transform: scale(1.12) translateX(10px);
+      opacity: 0.8;
+    }
+
+    /* BULLET COLOR BINDINGS PER RUNG */
+    .r1 { --text-hue: var(--t1); }
+    .r2 { --text-hue: var(--t2); }
+    .r3 { --text-hue: var(--t3); }
+    .r4 { --text-hue: var(--t4); }
+    .r5 { --text-hue: var(--t5); }
+    .r6 { --text-hue: var(--t6); }
+    .r7 { --text-hue: var(--t7); }
+    .r8 { --text-hue: var(--t8); }
+
+    /* CONTENT LOCKED TO GOLDEN RATIO (1.618 : 1) */
+    .content {
+      padding-left: 2.25rem;
+      padding-right: 1.5rem;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.618fr 1fr;
+      align-items: baseline;
+      gap: 2.25rem;
+    }
+
+    /* ALL AXIOM TITLES IN FUTRO ORANGE */
+    .ste-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--futro-orange);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.4rem;
+      text-shadow: 2px 2px 0 var(--bg);
+    }
+
+    /* PURE WHITE TEXT AT REST — BOLD WEIGHT CREATES BRIGHTNESS ILLUSION */
+    .content h2 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(1.38rem, 2.35vw, 2.08rem);
+      line-height: 1.04;
+      color: var(--ink);
+      text-shadow: 3px 3px 0 #0c0c0b, -1px -1px 0 #0c0c0b;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .row:hover .content h2 {
+      transform: translateX(6px);
+    }
+
+    .wit {
+      font-size: 0.98rem;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.52;
+      text-shadow: 2px 2px 0 #0c0c0b;
+      transition: color 0.2s ease;
+    }
+
+    .wit b {
+      color: var(--ink);
+      font-weight: 700;
+      transition: color 0.2s ease;
+    }
+
+    /* CLIMAX RUNG 08 TYPOGRAPHY */
+    .r8 .content {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+
+    .r8 .content h2 {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(2.05rem, 3.85vw, 3.25rem);
+      line-height: 1.1;
+      text-transform: none;
+    }
+
+    /* ACTIVE STATE (ONLY ONE SLOT AT A TIME):
+       NUMERAL TURNS DEEP ARCHITECTURAL GRAY & SCALES EXTRA LARGE;
+       ONLY BULLET TEXT CHANGES COLOR */
+    .row.is-active .num {
+      color: var(--num-scaled-gray);
+      opacity: 0.95;
+      transform: scale(1.52) translateX(30px);
+    }
+
+    .row.is-active .content h2,
+    .row.is-active .wit,
+    .row.is-active .wit b {
+      color: var(--text-hue);
+    }
+
+    /* FOOTER */
+    .colophon {
+      margin-top: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .colophon span { color: var(--futro-orange); font-weight: 700; }
+
+    @media (max-width: 820px) {
+      :root {
+        --phi-axis: 18%;
+        --num-size: 8.5rem;
+      }
+      .num { margin-left: -22px; margin-bottom: -16px; }
+      .row.is-active .num { transform: scale(1.36) translateX(16px); }
+      .content { grid-template-columns: 1fr; gap: 0.5rem; padding-left: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="poster">
+    <header class="masthead">
+      <div class="kicker-row">
+        <span>OPTICAL NEUROSCIENCE // 8-TIER Φ-PROPORTIONED MANIFESTO</span>
+        <span>SELECT ANY TIER TO SHIFT PERCEPTION FILTER</span>
+      </div>
+      <h1><span>The</span> Illusion</h1>
+      <p class="sub-headline">Why Nothing You See Is Truly There</p>
+      <div class="sub-strip">
+        <span>Ascending Perception Axis: <b>Raw Electromagnetism</b> → <b>Inner Masterpiece</b></span>
+        <span>Calibration: <b>MONOCHROME SENSOR vs. CORTICAL COLOR</b></span>
+      </div>
+      <div class="white-bar" aria-hidden="true"></div>
+    </header>
+
+    <section class="axis-container" aria-label="8-Stage Perception & Illusion Φ Axis">
+
+      <!-- 01 -->
+      <div class="row r1" tabindex="0" role="button" aria-pressed="false">
+        <div class="num">01</div>
+        <div class="content">
+          <div>
+            <span class="ste-tag">AXIOM 01 // ZERO PIGMENT IN SPACE</span>
+            <h2>The physical universe is completely colorless.</h2>
+          </div>
+          <p class="wit">Out in the sky, there is no gold, pink, or violet—only <b>invisible electromagnetic waves</b> oscillating through silent space.</p>
+        </div>
+      </div>
+
+      <!-- 02 (ALTERNATING PANEL) -->
+      <div class="row r2" tabindex="0" role="button" aria-pressed="false">
+        <div class="num">02</div>
+        <div class="content">
+          <div>
+            <span class="ste-tag">AXIOM 02 // NEURAL RENDERING ENGINE</span>
+            <h2>Color is a private hallucination.</h2>
+          </div>
+          <p class="wit">Your brain intercepts raw frequency and <b>invents the experience of color</b>, painting a private canvas inside your skull.</p>
+        </div>
+      </div>
+
+      <!-- 03 (ELECTRIC ROSE PINK) -->
+      <div class="row r3" tabindex="0" role="button" aria-pressed="false">
+        <div class="num">03</div>
+        <div class="content">
+          <div>
+            <span class="ste-tag">AXIOM 03 // BIOLOGICAL SINGULARITY</span>
+            <h2>Every observer lives in a slightly different world.</h2>
+          </div>
+          <p class="wit">Because no two retinas or minds are wired identically, the <b>exact sunset you are admiring</b> has never been seen by anyone else in history.</p>
+        </div>
+      </div>
+
+      <!-- 04 (ALTERNATING PANEL) -->
+      <div class="row r4" tabindex="0" role="button" aria-pressed="false">
+        <div class="num">04</div>
+        <div class="content">
+          <div>
+            <span class="ste-tag">AXIOM 04 // SENSORY INTERPRETATION</span>
+            <h2>Your eyes are not windows; they are translators.</h2>
+          </div>
+          <p class="wit">You never touch reality raw—you only experience your nervous system’s <b>boldest visual translation</b> of what is out there.</p>
+        </div>
+      </div>
+
+      <!-- 05 -->
+      <div class="row r5" tabindex="0" role="button" aria-pressed="false">
+        <div class="num">05</div>
+        <div class="content">
+          <div>
+            <span class="ste-tag">AXIOM 05 // SILICON NEUTRALITY</span>
+            <h2>A camera doesn’t capture “reality” either.</h2>
+          </div>
+          <p class="wit">Auto White Balance is just an algorithm programmed to <b>strip away emotion</b> and force dusk into mathematical neutrality.</p>
+        </div>
+      </div>
+
+      <!-- 06 (ALTERNATING PANEL) -->
+      <div class="row r6" tabindex="0" role="button" aria-pressed="false">
+        <div class="num">06</div>
+        <div class="content">
+          <div>
+            <span class="ste-tag">AXIOM 06 // THE PERCEPTION PARADOX</span>
+            <h2>What you call “real” is simply the filter you trust most.</h2>
+          </div>
+          <p class="wit">When the photo looks wrong, the camera didn’t lie—<b>two different translators just disagreed on the story</b>.</p>
+        </div>
+      </div>
+
+      <!-- 07 -->
+      <div class="row r7" tabindex="0" role="button" aria-pressed="false">
+        <div class="num">07</div>
+        <div class="content">
+          <div>
+            <span class="ste-tag">AXIOM 07 // INTERNAL ALCHEMY</span>
+            <h2>Beauty isn’t found in the sky; it’s generated within you.</h2>
+          </div>
+          <p class="wit">The awe you feel at dusk is your own consciousness <b>turning cold physics into pure poetry</b>.</p>
+        </div>
+      </div>
+
+      <!-- 08 (CLIMAX ALTERNATING PANEL — FUTRO ORANGE ON CLICK) -->
+      <div class="row r8" tabindex="0" role="button" aria-pressed="false">
+        <div class="num">08</div>
+        <div class="content">
+          <div>
+            <span class="ste-tag">SYNTHESIS 08 // THE AFTERGLOW VERDICT</span>
+            <h2>“Neither one is the ‘objective’ truth—your brain’s version is just a much better artist!”</h2>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="colophon">
+      <span>↑ ASCENDING PERCEPTION Φ AXIS (1 : 1.618) • V0.8</span>
+      <span><span>FUTRO-SWISS INTERACTIVE EDITION</span> • SINGLE-FOCUS PERCEPTION SWITCH</span>
+    </footer>
+  </main>
+
+  <script>
+    const rows = document.querySelectorAll('.row');
+
+    rows.forEach(row => {
+      const activate = () => {
+        const wasActive = row.classList.contains('is-active');
+        rows.forEach(r => {
+          r.classList.remove('is-active');
+          r.setAttribute('aria-pressed', 'false');
+        });
+        if (!wasActive) {
+          row.classList.add('is-active');
+          row.setAttribute('aria-pressed', 'true');
+        }
+      };
+
+      row.addEventListener('click', activate);
+      row.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activate();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
 
