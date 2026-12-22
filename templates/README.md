@@ -16,7 +16,7 @@ Each folder is a self-contained starter kit with paired HTML and CSS files—no 
 | **[`starter-boilerplate/`](./starter-boilerplate)** | A clean, semantic HTML5 & modern CSS reset. Zero nonsense, maximum readiness. | 🟢 Low (Suspiciously Normal) |
 | **[`responsive-navbar/`](./responsive-navbar)** | A flexible navigation bar that adapts to any screen without collapsing into a black hole. | 🟡 Moderate |
 | **[`card-grid/`](./card-grid)** | A CSS Grid layout ideal for showcasing absurd courses, projects, or existential crises. | 🟡 Moderate |
-| **[`cursed-90s-geocities/`](./cursed-90s-geocities)** | Marquees, neon borders, and questionable `<blink>` energy. Use only in emergencies. | 🔴 Maximum |
+| **[`fcuked-90s-geocities/`](./fcuked-90s-geocities)** | Marquees, neon borders, and questionable `<blink>` energy. Use only in emergencies. | 🔴 Maximum |
 
 *(Note: Swap or remove rows above to match the exact folders you decide to add!)*
 
